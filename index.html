@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>DEALER XO — Link Up</title>
+<style>
+:root{--bg:#080d1b;--panel:#111a2e;--line:#273653;--cyan:#43e7ff;--pink:#ff5db1;--gold:#ffd36e;--muted:#9aabc7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1b3155 0,transparent 55%),var(--bg);color:#f4f7ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:18px}
+main{width:min(100%,520px)}header{text-align:center;margin-bottom:18px}.brand{letter-spacing:.22em;font-size:.72rem;color:var(--cyan);font-weight:800}.logo{font-size:clamp(2rem,9vw,3.2rem);font-weight:950;letter-spacing:-.06em;margin:5px 0}.logo span:first-child{color:var(--cyan)}.logo span:last-child{color:var(--pink)}.sub{color:var(--muted);margin:0}
+.panel{background:linear-gradient(150deg,#151f36,#0e1628);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 18px 50px #0005}
+h2{font-size:1rem;margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+button,input{font:inherit;border-radius:12px;border:1px solid var(--line);padding:12px;background:#0a1222;color:white}button{cursor:pointer;font-weight:750}button.primary{background:linear-gradient(100deg,#18b9d1,#3779ef);border:0;color:#06111d}button.pink{background:linear-gradient(100deg,#ed4c9f,#9c5cff);border:0;color:white}button:disabled{opacity:.4;cursor:not-allowed}input{width:100%;min-width:0}
+.status{color:var(--muted);font-size:.9rem;min-height:1.4em;margin-top:9px}.score{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.88rem}.score b{color:white}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px auto;max-width:360px}.cell{aspect-ratio:1;border-radius:17px;background:#0a1325;border:1px solid #2a3b5d;font-size:clamp(2.8rem,15vw,4.7rem);font-weight:900;display:grid;place-items:center;transition:.15s}.cell.x{color:var(--cyan);text-shadow:0 0 22px #43e7ff66}.cell.o{color:var(--pink);text-shadow:0 0 22px #ff5db166}.cell.win{border-color:var(--gold);background:#302b1c}.turn{text-align:center;font-weight:800;font-size:1.1rem}.small{font-size:.78rem;color:var(--muted);line-height:1.5}.hide{display:none!important}.tag{display:inline-block;border:1px solid #314567;border-radius:99px;padding:4px 9px;color:var(--gold);font-size:.72rem;margin-bottom:8px}.footer{text-align:center;color:#71819e;font-size:.75rem;margin:16px}
+</style>
+</head>
+<body><main>
+<header><div class="brand">DEALER 🤝 PRESENTS</div><div class="logo"><span>X</span><span>O</span> LINK-UP</div><p class="sub">One board. Two players. No distance can stop the match.</p></header>
+<section class="panel">
+ <div class="tag">CHOOSE YOUR MODE</div>
+ <div class="row"><button class="primary" id="localBtn">Same-device offline</button><button class="pink" id="hostBtn">Create online room</button></div>
+ <div id="joinArea" class="hide" style="margin-top:12px"><h2>Join your friend's room</h2><div class="row"><input id="roomInput" placeholder="Enter room code" maxlength="12"><button id="joinBtn">Join room</button></div></div>
+ <div id="roomArea" class="hide" style="margin-top:12px"><h2>Your room code</h2><div class="row"><input id="roomCode" readonly><button id="copyBtn">Copy code</button></div><p class="small">Send this code to your friend. They choose “Join room” and enter it.</p></div>
+ <div class="status" id="connection">Choose offline play or create an online room.</div>
+</section>
+<section class="panel">
+ <div class="score"><span>PLAYER X <b id="xScore">0</b></span><span id="modeLabel">OFFLINE MATCH</span><span>PLAYER O <b id="oScore">0</b></span></div>
+ <div class="turn" id="turn">X's turn</div>
+ <div class="board" id="board"></div>
+ <div class="row"><button id="resetBtn">Rematch</button><button id="newBtn">New match</button></div>
+ <p class="small" style="text-align:center;margin-bottom:0">✨ First to line up 3 wins. No account needed.</p>
+</section>
+<p class="footer">DEALER 🤝 CYBER HUB · PLAY FAIR. HAVE FUN.</p>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let board=Array(9).fill(''),turn='X',over=false,mode='local',myMark='X',conn=null,peer=null,room='',scores={X:0,O:0};
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function say(t){$('connection').textContent=t}
+function draw(){const el=$('board');el.innerHTML='';board.forEach((v,i)=>{const b=document.createElement('button');b.className='cell '+(v?v.toLowerCase():'');b.textContent=v;b.disabled=!!v||over||(mode==='online'&&turn!==myMark);b.onclick=()=>move(i);el.appendChild(b)});$('turn').textContent=over?$('turn').textContent:`${turn}'s turn${mode==='online'&&turn!==myMark?' · waiting for opponent':''}`;$('xScore').textContent=scores.X;$('oScore').textContent=scores.O}
+function state(){return {board,turn,over,scores}}
+function send(){if(conn&&conn.open)conn.send({type:'state',state:state()})}
+function move(i){if(over||board[i]||(mode==='online'&&turn!==myMark))return;board[i]=turn;let line=wins.find(w=>w.every(n=>board[n]===turn));if(line){over=true;scores[turn]++;$('turn').textContent=turn+' WINS! 🏆'}else if(board.every(Boolean)){over=true;$('turn').textContent="It's a draw 🤝"}else turn=turn==='X'?'O':'X';draw();if(over){$('turn').textContent=line?turn+' WINS! 🏆':"It's a draw 🤝"}send()}
+function apply(s){board=s.board;turn=s.turn;over=s.over;scores=s.scores;let line=wins.find(w=>over&&w.every(n=>board[n]===n&&false));draw();if(over){const winner=wins.map(w=>w.every(n=>board[n]=== 'X')?'X':w.every(n=>board[n]==='O')?'O':null).find(Boolean);$('turn').textContent=winner?winner+' WINS! 🏆':"It's a draw 🤝"}}
+function reset(){board=Array(9).fill('');turn='X';over=false;draw();send()}
+function setup(modeName){mode=modeName;myMark='X';$('modeLabel').textContent=mode==='local'?'OFFLINE MATCH':'ONLINE MATCH';$('joinArea').classList.add('hide');$('roomArea').classList.add('hide');reset()}
+$('localBtn').onclick=()=>{if(conn)conn.close();if(peer)peer.destroy();conn=peer=null;setup('local');say('Offline mode ready — pass the device after each turn.')};
+$('hostBtn').onclick=()=>{if(!window.Peer){say('Online library did not load. Check internet and refresh.');return}if(peer)peer.destroy();if(conn)conn.close();setup('online');myMark='X';$('roomArea').classList.remove('hide');$('joinArea').classList.add('hide');say('Creating a room…');room=Math.random().toString(36).slice(2,8).toUpperCase();peer=new Peer('dealerxo'+room.toLowerCase());peer.on('open',id=>{$('roomCode').value=room;say('Room ready. You are X. Waiting for your friend…')});peer.on('error',e=>{if(e.type==='unavailable-id')say('That room code was taken. Tap Create online room again.');else say('Connection issue: '+e.type+'. Try creating a new room.')});peer.on('connection',c=>{if(conn){c.close();return}conn=c;wire();say('Friend connected! You are X. Your turn.')});peer.on('error',e=>say('Connection issue: '+e.type+'. Try creating a new room.'))};
+$('joinBtn').onclick=()=>{let code=$('roomInput').value.trim().toUpperCase();if(!code)return say('Enter the room code first.');if(!window.Peer)return say('Online library did not load. Check internet and refresh.');if(peer)peer.destroy();if(conn)conn.close();setup('online');myMark='O';say('Connecting to your friend…');peer=new Peer();peer.on('open',()=>{conn=peer.connect('dealerxo'+code,{reliable:true});wire();conn.on('open',()=>{say('Connected! You are O. X plays first.');conn.send({type:'hello'})})});peer.on('error',e=>say('Could not connect: '+e.type+'. Check the code and internet.') )};
+function wire(){conn.on('data',m=>{if(m.type==='state'){board=m.state.board;turn=m.state.turn;over=m.state.over;scores=m.state.scores;draw();if(over){let w=wins.map(a=>a.every(n=>board[n]==='X')?'X':a.every(n=>board[n]==='O')?'O':null).find(Boolean);$('turn').textContent=w?w+' WINS! 🏆':"It's a draw 🤝"}}else if(m.type==='hello'){conn.send({type:'state',state:state()})}});conn.on('close',()=>say('Friend disconnected. You can reconnect with a new room.'));conn.on('error',()=>say('Connection interrupted.'))}
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('roomCode').value);say('Room code copied! Send it to your friend.')}catch(e){$('roomCode').select();say('Select and copy the room code.') }};
+$('resetBtn').onclick=()=>{if(mode==='online'&&myMark!=='X'){say('Ask Player X to start the rematch.');return}reset();if(mode==='online')say('New round started. X plays first.')};
+$('newBtn').onclick=()=>{if(mode==='online'){say('Start a new room or switch to offline mode.');return}reset();say('Fresh offline match!')};
+$('board').innerHTML='';draw();
+</script></body></html>
