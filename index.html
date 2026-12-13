@@ -1,56 +1,88 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
-<title>DEALER XO — Link Up</title>
+<meta name="description" content="DEALER XO Chaos Edition — Lord vs Visitor. Play online or offline.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>DEALER XO — CHAOS EDITION</title>
 <style>
-:root{--bg:#080d1b;--panel:#111a2e;--line:#273653;--cyan:#43e7ff;--pink:#ff5db1;--gold:#ffd36e;--muted:#9aabc7}
+:root{--bg:#080d1b;--panel:#111a2e;--line:#273653;--cyan:#43e7ff;--pink:#ff5db1;--gold:#ffd36e;--muted:#9aabc7;--green:#7cffb2}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1b3155 0,transparent 55%),var(--bg);color:#f4f7ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:18px}
-main{width:min(100%,520px)}header{text-align:center;margin-bottom:18px}.brand{letter-spacing:.22em;font-size:.72rem;color:var(--cyan);font-weight:800}.logo{font-size:clamp(2rem,9vw,3.2rem);font-weight:950;letter-spacing:-.06em;margin:5px 0}.logo span:first-child{color:var(--cyan)}.logo span:last-child{color:var(--pink)}.sub{color:var(--muted);margin:0}
+main{width:min(100%,540px)}header{text-align:center;margin:5px 0 18px}.brand{letter-spacing:.22em;font-size:.72rem;color:var(--cyan);font-weight:850}.logo{font-size:clamp(2.4rem,10vw,3.7rem);font-weight:1000;letter-spacing:-.07em;margin:4px 0}.logo .x{color:var(--cyan)}.logo .o{color:var(--pink)}.sub{color:var(--muted);margin:0}.edition{display:inline-block;color:var(--gold);border:1px solid #725c31;border-radius:99px;padding:4px 11px;font-size:.7rem;letter-spacing:.18em;font-weight:900;margin-top:9px}
 .panel{background:linear-gradient(150deg,#151f36,#0e1628);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 18px 50px #0005}
-h2{font-size:1rem;margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
-button,input{font:inherit;border-radius:12px;border:1px solid var(--line);padding:12px;background:#0a1222;color:white}button{cursor:pointer;font-weight:750}button.primary{background:linear-gradient(100deg,#18b9d1,#3779ef);border:0;color:#06111d}button.pink{background:linear-gradient(100deg,#ed4c9f,#9c5cff);border:0;color:white}button:disabled{opacity:.4;cursor:not-allowed}input{width:100%;min-width:0}
-.status{color:var(--muted);font-size:.9rem;min-height:1.4em;margin-top:9px}.score{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.88rem}.score b{color:white}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px auto;max-width:360px}.cell{aspect-ratio:1;border-radius:17px;background:#0a1325;border:1px solid #2a3b5d;font-size:clamp(2.8rem,15vw,4.7rem);font-weight:900;display:grid;place-items:center;transition:.15s}.cell.x{color:var(--cyan);text-shadow:0 0 22px #43e7ff66}.cell.o{color:var(--pink);text-shadow:0 0 22px #ff5db166}.cell.win{border-color:var(--gold);background:#302b1c}.turn{text-align:center;font-weight:800;font-size:1.1rem}.small{font-size:.78rem;color:var(--muted);line-height:1.5}.hide{display:none!important}.tag{display:inline-block;border:1px solid #314567;border-radius:99px;padding:4px 9px;color:var(--gold);font-size:.72rem;margin-bottom:8px}.footer{text-align:center;color:#71819e;font-size:.75rem;margin:16px}
+h2{font-size:1rem;margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:115px}
+button,input{font:inherit;border-radius:12px;border:1px solid var(--line);padding:12px;background:#0a1222;color:white}button{cursor:pointer;font-weight:800;transition:transform .12s,filter .12s}button:active{transform:scale(.98)}button.primary{background:linear-gradient(100deg,#18b9d1,#3779ef);border:0;color:#06111d}button.pink{background:linear-gradient(100deg,#ed4c9f,#9c5cff);border:0;color:white}button.gold{background:linear-gradient(100deg,#ffd36e,#ff9d42);border:0;color:#241600}button:disabled{opacity:.4;cursor:not-allowed}input{width:100%;min-width:0}
+.status{color:var(--muted);font-size:.9rem;min-height:1.4em;margin-top:9px;line-height:1.45}.score{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.82rem;align-items:center}.score b{color:white}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px auto;max-width:360px}.cell{aspect-ratio:1;border-radius:17px;background:#0a1325;border:1px solid #2a3b5d;font-size:clamp(2.8rem,15vw,4.7rem);font-weight:950;display:grid;place-items:center;transition:.15s}.cell.x{color:var(--cyan);text-shadow:0 0 22px #43e7ff66}.cell.o{color:var(--pink);text-shadow:0 0 22px #ff5db166}.cell.win{border-color:var(--gold);background:#302b1c}.turn{text-align:center;font-weight:900;font-size:1.1rem;min-height:1.5em;margin:10px 0}.small{font-size:.78rem;color:var(--muted);line-height:1.5}.hide{display:none!important}.tag{display:inline-block;border:1px solid #314567;border-radius:99px;padding:4px 9px;color:var(--gold);font-size:.72rem;margin-bottom:8px}.footer{text-align:center;color:#71819e;font-size:.75rem;margin:16px}.announcement{border:1px solid #725c31;background:linear-gradient(110deg,#302718,#20172a);border-radius:15px;padding:13px;text-align:center;margin:12px 0;min-height:56px;font-weight:900;color:var(--gold);letter-spacing:.02em}.namegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.namegrid label{font-size:.76rem;color:var(--muted)}.namegrid input{margin-top:5px}.pill{font-size:.72rem;color:var(--green);border:1px solid #285b49;border-radius:99px;padding:5px 9px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:420px){body{padding:10px}.panel{padding:14px}.namegrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
-<header><div class="brand">DEALER 🤝 PRESENTS</div><div class="logo"><span>X</span><span>O</span> LINK-UP</div><p class="sub">One board. Two players. No distance can stop the match.</p></header>
-<section class="panel">
- <div class="tag">CHOOSE YOUR MODE</div>
- <div class="row"><button class="primary" id="localBtn">Same-device offline</button><button class="pink" id="hostBtn">Create online room</button></div>
- <div id="joinArea" class="hide" style="margin-top:12px"><h2>Join your friend's room</h2><div class="row"><input id="roomInput" placeholder="Enter room code" maxlength="12"><button id="joinBtn">Join room</button></div></div>
- <div id="roomArea" class="hide" style="margin-top:12px"><h2>Your room code</h2><div class="row"><input id="roomCode" readonly><button id="copyBtn">Copy code</button></div><p class="small">Send this code to your friend. They choose “Join room” and enter it.</p></div>
- <div class="status" id="connection">Choose offline play or create an online room.</div>
+<header><div class="brand">DEALER 🤝 PRESENTS</div><div class="logo"><span class="x">X</span><span class="o">O</span></div><p class="sub">One board. Two rivals. Zero mercy.</p><div class="edition">CHAOS EDITION</div></header>
+
+<section class="panel" id="lobby">
+ <div class="topline"><div class="tag">CHOOSE YOUR BATTLE</div><span class="pill">FREE TO PLAY</span></div>
+ <div class="namegrid">
+  <label>Your player name<input id="playerName" maxlength="18" placeholder="Enter your name" autocomplete="nickname"></label>
+  <label id="localNameWrap">Offline opponent<input id="opponentName" maxlength="18" placeholder="Opponent name" value="Player 2"></label>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="primary" id="localBtn">⚔ OFFLINE PLAY</button><button class="pink" id="hostBtn">👑 CREATE ROOM · LORD</button></div>
+ <div class="panel hide" id="joinPanel" style="padding:13px;margin-top:12px">
+  <h2>🛡 JOIN ROOM · VISITOR</h2>
+  <input id="roomInput" placeholder="Enter Lord's 6-character code" maxlength="6" autocapitalize="characters">
+  <button class="pink" id="joinBtn" style="width:100%;margin-top:8px">JOIN THE BATTLE</button>
+ </div>
+ <div class="panel hide" id="roomPanel" style="padding:13px;margin-top:12px">
+  <h2>👑 YOUR ROOM CODE</h2><div class="row"><input id="roomCode" readonly><button id="copyBtn">COPY CODE</button></div>
+  <p class="small">Send this code to your Visitor. They choose JOIN ROOM and enter it. Keep this tab open while you play.</p>
+ </div>
+ <div class="row" style="margin-top:10px"><button id="showJoinBtn">🛡 JOIN ROOM</button><button id="voiceBtn">🔊 ANNOUNCER: ON</button><button id="testVoiceBtn">TEST VOICE</button></div>
+ <div class="status" id="connection">Choose offline play, create a room, or join a Lord's room.</div>
 </section>
-<section class="panel">
- <div class="score"><span>PLAYER X <b id="xScore">0</b></span><span id="modeLabel">OFFLINE MATCH</span><span>PLAYER O <b id="oScore">0</b></span></div>
- <div class="turn" id="turn">X's turn</div>
+
+<section class="panel" id="gamePanel">
+ <div class="score"><span><span id="xRole">LORD</span> · X <b id="xScore">0</b></span><span id="modeLabel">NO MATCH</span><span><span id="oRole">VISITOR</span> · O <b id="oScore">0</b></span></div>
+ <div class="turn" id="turn">The arena awaits…</div>
+ <div class="announcement" id="announcement">WHO WILL RULE THE BOARD?</div>
  <div class="board" id="board"></div>
- <div class="row"><button id="resetBtn">Rematch</button><button id="newBtn">New match</button></div>
- <p class="small" style="text-align:center;margin-bottom:0">✨ First to line up 3 wins. No account needed.</p>
+ <div class="row"><button id="resetBtn">⚡ REMATCH</button><button id="newBtn">↩ MAIN MENU</button></div>
+ <p class="small" style="text-align:center;margin-bottom:0">Line up three to claim victory. Online: Lord is X; Visitor is O. Only the Lord controls rematches.</p>
 </section>
-<p class="footer">DEALER 🤝 CYBER HUB · PLAY FAIR. HAVE FUN.</p>
+<p class="footer">DEALER 🤝 CYBER HUB · LEARN. EXPLORE. SECURE. INNOVATE.</p>
 </main>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);let board=Array(9).fill(''),turn='X',over=false,mode='local',myMark='X',conn=null,peer=null,room='',scores={X:0,O:0};
+const $=id=>document.getElementById(id);
 const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-function say(t){$('connection').textContent=t}
-function draw(){const el=$('board');el.innerHTML='';board.forEach((v,i)=>{const b=document.createElement('button');b.className='cell '+(v?v.toLowerCase():'');b.textContent=v;b.disabled=!!v||over||(mode==='online'&&turn!==myMark);b.onclick=()=>move(i);el.appendChild(b)});$('turn').textContent=over?$('turn').textContent:`${turn}'s turn${mode==='online'&&turn!==myMark?' · waiting for opponent':''}`;$('xScore').textContent=scores.X;$('oScore').textContent=scores.O}
-function state(){return {board,turn,over,scores}}
-function send(){if(conn&&conn.open)conn.send({type:'state',state:state()})}
-function move(i){if(over||board[i]||(mode==='online'&&turn!==myMark))return;board[i]=turn;let line=wins.find(w=>w.every(n=>board[n]===turn));if(line){over=true;scores[turn]++;$('turn').textContent=turn+' WINS! 🏆'}else if(board.every(Boolean)){over=true;$('turn').textContent="It's a draw 🤝"}else turn=turn==='X'?'O':'X';draw();if(over){$('turn').textContent=line?turn+' WINS! 🏆':"It's a draw 🤝"}send()}
-function apply(s){board=s.board;turn=s.turn;over=s.over;scores=s.scores;let line=wins.find(w=>over&&w.every(n=>board[n]===n&&false));draw();if(over){const winner=wins.map(w=>w.every(n=>board[n]=== 'X')?'X':w.every(n=>board[n]==='O')?'O':null).find(Boolean);$('turn').textContent=winner?winner+' WINS! 🏆':"It's a draw 🤝"}}
-function reset(){board=Array(9).fill('');turn='X';over=false;draw();send()}
-function setup(modeName){mode=modeName;myMark='X';$('modeLabel').textContent=mode==='local'?'OFFLINE MATCH':'ONLINE MATCH';$('joinArea').classList.add('hide');$('roomArea').classList.add('hide');reset()}
-$('localBtn').onclick=()=>{if(conn)conn.close();if(peer)peer.destroy();conn=peer=null;setup('local');say('Offline mode ready — pass the device after each turn.')};
-$('hostBtn').onclick=()=>{if(!window.Peer){say('Online library did not load. Check internet and refresh.');return}if(peer)peer.destroy();if(conn)conn.close();setup('online');myMark='X';$('roomArea').classList.remove('hide');$('joinArea').classList.add('hide');say('Creating a room…');room=Math.random().toString(36).slice(2,8).toUpperCase();peer=new Peer('dealerxo'+room.toLowerCase());peer.on('open',id=>{$('roomCode').value=room;say('Room ready. You are X. Waiting for your friend…')});peer.on('error',e=>{if(e.type==='unavailable-id')say('That room code was taken. Tap Create online room again.');else say('Connection issue: '+e.type+'. Try creating a new room.')});peer.on('connection',c=>{if(conn){c.close();return}conn=c;wire();say('Friend connected! You are X. Your turn.')});peer.on('error',e=>say('Connection issue: '+e.type+'. Try creating a new room.'))};
-$('joinBtn').onclick=()=>{let code=$('roomInput').value.trim().toUpperCase();if(!code)return say('Enter the room code first.');if(!window.Peer)return say('Online library did not load. Check internet and refresh.');if(peer)peer.destroy();if(conn)conn.close();setup('online');myMark='O';say('Connecting to your friend…');peer=new Peer();peer.on('open',()=>{conn=peer.connect('dealerxo'+code,{reliable:true});wire();conn.on('open',()=>{say('Connected! You are O. X plays first.');conn.send({type:'hello'})})});peer.on('error',e=>say('Could not connect: '+e.type+'. Check the code and internet.') )};
-function wire(){conn.on('data',m=>{if(m.type==='state'){board=m.state.board;turn=m.state.turn;over=m.state.over;scores=m.state.scores;draw();if(over){let w=wins.map(a=>a.every(n=>board[n]==='X')?'X':a.every(n=>board[n]==='O')?'O':null).find(Boolean);$('turn').textContent=w?w+' WINS! 🏆':"It's a draw 🤝"}}else if(m.type==='hello'){conn.send({type:'state',state:state()})}});conn.on('close',()=>say('Friend disconnected. You can reconnect with a new room.'));conn.on('error',()=>say('Connection interrupted.'))}
-$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('roomCode').value);say('Room code copied! Send it to your friend.')}catch(e){$('roomCode').select();say('Select and copy the room code.') }};
-$('resetBtn').onclick=()=>{if(mode==='online'&&myMark!=='X'){say('Ask Player X to start the rematch.');return}reset();if(mode==='online')say('New round started. X plays first.')};
-$('newBtn').onclick=()=>{if(mode==='online'){say('Start a new room or switch to offline mode.');return}reset();say('Fresh offline match!')};
-$('board').innerHTML='';draw();
-</script></body></html>
+let board=Array(9).fill(''),turn='X',over=false,mode='none',myMark='X',conn=null,peer=null,room='',scores={X:0,O:0};
+let names={X:'Lord',O:'Visitor'},voiceOn=true,winningLine=[];
+function status(t){$('connection').textContent=t}
+function announce(t,speak=true){$('announcement').textContent=t;if(speak&&voiceOn)sayIt(t)}
+function sayIt(t){if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);let vs=speechSynthesis.getVoices();let v=vs.find(x=>/en-NG|Nigeria|African|en-GB/i.test(x.lang+' '+x.name))||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;u.rate=.88;u.pitch=.72;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
+function me(){return ($('playerName').value.trim()||'Player').slice(0,18)}
+function state(){return {board:[...board],turn,over,scores:{...scores},names:{...names},winningLine:[...winningLine]}}
+function render(){let el=$('board');el.innerHTML='';board.forEach((v,i)=>{let b=document.createElement('button');b.className='cell '+(v?v.toLowerCase():'')+(winningLine.includes(i)?' win':'');b.textContent=v;b.setAttribute('aria-label',v?`Square ${i+1}: ${v}`:`Square ${i+1}, empty`);b.disabled=!!v||over||mode==='none'||(mode==='online'&&turn!==myMark);b.onclick=()=>play(i);el.appendChild(b)});$('xScore').textContent=scores.X;$('oScore').textContent=scores.O;$('xRole').textContent=mode==='local'?names.X.toUpperCase():'LORD';$('oRole').textContent=mode==='local'?names.O.toUpperCase():'VISITOR';$('turn').textContent=over?'ROUND COMPLETE':mode==='none'?'The arena awaits…':`${names[turn]} (${turn}) — YOUR TURN${mode==='online'&&turn!==myMark?' · WAITING':''}`}
+function resultFor(b){for(const line of wins){if(b[line[0]]&&line.every(i=>b[i]===b[line[0]]))return {winner:b[line[0]],line}}return b.every(Boolean)?{draw:true}:null}
+function broadcast(){if(mode==='online'&&conn&&conn.open)conn.send({type:'state',state:state()})}
+function applyMove(i){if(over||board[i]||i<0||i>8)return;let played=turn;board[i]=played;let r=resultFor(board);if(r){over=true;winningLine=r.line||[];if(r.winner){scores[r.winner]++;announce(`🔥 ${names[r.winner]} THE ${r.winner==='X'?'LORD':'VISITOR'} HAS CONQUERED THE BOARD!`,true)}else announce('🤝 DEADLOCK! THE CHAOS ENDS IN A DRAW!',true)}else{turn=turn==='X'?'O':'X';let threats=wins.filter(line=>line.filter(i=>board[i]===played).length===2&&line.filter(i=>!board[i]).length===1);if(threats.length)announce(`⚠️ ${names[turn]}… ONE MOVE FROM DISASTER.`,true);else announce(`${names[turn]}, THE ARENA IS YOURS.`,true)}render()}
+function play(i){if(mode==='none'||over||board[i]||(mode==='online'&&turn!==myMark))return;if(mode==='online'&&myMark==='O'){if(conn&&conn.open)conn.send({type:'move',index:i});return}applyMove(i);broadcast()}
+function receiveState(s){if(!s||!Array.isArray(s.board)||s.board.length!==9)return;board=s.board;turn=s.turn;over=!!s.over;scores=s.scores||scores;names=s.names||names;winningLine=s.winningLine||[];render();if(over){let r=resultFor(board);announce(r&&r.winner?`🔥 ${names[r.winner]} HAS WON THE ROUND!`:'🤝 THE ROUND IS A DRAW!',false)}}
+function freshRound(){board=Array(9).fill('');turn='X';over=false;winningLine=[];render();announce('⚡ NEW ROUND! LORD PLAYS FIRST.',true);broadcast()}
+function cleanNetwork(){try{if(conn)conn.close()}catch(e){}try{if(peer)peer.destroy()}catch(e){}conn=null;peer=null;room=''}
+function startLocal(){cleanNetwork();mode='local';names={X:me(),O:($('opponentName').value.trim()||'Player 2').slice(0,18)};myMark='X';scores={X:0,O:0};$('roomPanel').classList.add('hide');$('joinPanel').classList.add('hide');$('modeLabel').textContent='OFFLINE MATCH';$('lobby').classList.remove('hide');freshRound();status('Offline battle ready. Pass the device after each turn.');}
+function createRoom(){if(!window.Peer){status('Online connection library did not load. Check internet, then refresh.');return}cleanNetwork();mode='online';myMark='X';names={X:me(),O:'Visitor'};scores={X:0,O:0};$('roomPanel').classList.remove('hide');$('joinPanel').classList.add('hide');$('modeLabel').textContent='ONLINE · LORD';freshRound();status('Generating a unique room code…');let attempts=0;function attempt(){room=Math.random().toString(36).slice(2,8).toUpperCase();peer=new Peer('dealerxo-'+room.toLowerCase());peer.on('open',()=>{$('roomCode').value=room;status(`Room ${room} is ready. You are the Lord. Waiting for your Visitor…`);announce(`${names.X}, YOUR CHAOS ARENA IS OPEN.`,true)});peer.on('connection',c=>{if(conn){c.close();return}conn=c;wireHost();});peer.on('error',e=>{if(e.type==='unavailable-id'&&attempts++<5){try{peer.destroy()}catch(_){}peer=null;attempt()}else status(`Room error: ${e.type}. Create a fresh room and try again.`)});peer.on('disconnected',()=>status('Signalling connection lost. Check internet and refresh if needed.'))}attempt()}
+function joinRoom(){let code=$('roomInput').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code)){status('Enter the six-character room code from the Lord.');return}if(!window.Peer){status('Online connection library did not load. Check internet, then refresh.');return}cleanNetwork();mode='online';myMark='O';names={X:'Lord',O:me()};scores={X:0,O:0};$('modeLabel').textContent='ONLINE · VISITOR';$('roomPanel').classList.add('hide');freshRound();status('Connecting to the Lord…');peer=new Peer();peer.on('open',()=>{conn=peer.connect('dealerxo-'+code.toLowerCase(),{reliable:true});wireGuest();conn.on('open',()=>{room=code;conn.send({type:'join',name:me()});status('Connected. Waiting for the Lord to begin…')})});peer.on('error',e=>status(`Could not connect (${e.type}). Check the code and internet.`))}
+function wireHost(){conn.on('data',m=>{if(!m)return;if(m.type==='join'){names.O=(String(m.name||'Visitor').slice(0,18));conn.send({type:'init',state:state()});status(`${names.O} has entered the arena. The Lord plays X.`);announce(`⚔ ${names.O.toUpperCase()} HAS ENTERED THE LORD'S ARENA!`,true)}else if(m.type==='move'&&Number.isInteger(m.index)&&turn==='O'&&!over&&!board[m.index]){applyMove(m.index);broadcast()} });conn.on('close',()=>status('Visitor disconnected. Keep the room open; they may reconnect.'));conn.on('open',()=>{conn.send({type:'init',state:state()})})}
+function wireGuest(){conn.on('data',m=>{if(!m)return;if(m.type==='init'||m.type==='state'){receiveState(m.state);if(m.type==='init'){status(`You are Visitor ${names.O}. The Lord plays first.`);announce('🛡 VISITOR HAS ENTERED THE CHAOS ARENA.',true)}}});conn.on('close',()=>status('Connection to Lord lost. Ask for a new room code.'));conn.on('error',()=>status('Connection interrupted.'))}
+$('localBtn').onclick=startLocal;$('hostBtn').onclick=createRoom;$('showJoinBtn').onclick=()=>{$('joinPanel').classList.toggle('hide');$('roomPanel').classList.add('hide')};$('joinBtn').onclick=joinRoom;
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('roomCode').value);status('Room code copied. Send it to your Visitor!')}catch(e){$('roomCode').select();status('Select the code and copy it manually.')}};
+$('resetBtn').onclick=()=>{if(mode==='none')return;if(mode==='online'&&myMark!=='X'){status('Only the Lord can start a rematch. Ask the Lord to press Rematch.');return}freshRound()};
+$('newBtn').onclick=()=>{cleanNetwork();mode='none';$('modeLabel').textContent='NO MATCH';$('roomPanel').classList.add('hide');$('joinPanel').classList.add('hide');board=Array(9).fill('');turn='X';over=false;winningLine=[];render();announce('WHO WILL RULE THE BOARD?',false);status('Choose a mode to begin.')};
+$('voiceBtn').onclick=()=>{voiceOn=!voiceOn;$('voiceBtn').textContent=voiceOn?'🔊 ANNOUNCER: ON':'🔇 ANNOUNCER: OFF';if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel();else sayIt('The chaos announcer is online.')};
+$('testVoiceBtn').onclick=()=>sayIt('Ladies and gentlemen! Enter the arena! This is DEALER XO! Let the chaos begin!');
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
