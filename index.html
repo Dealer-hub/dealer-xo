@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -15,7 +16,11 @@ main{width:min(100%,540px)}header{text-align:center;margin:5px 0 18px}.brand{let
 .panel{background:linear-gradient(150deg,#151f36,#0e1628);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 18px 50px #0005}
 h2{font-size:1rem;margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:115px}
 button,input{font:inherit;border-radius:12px;border:1px solid var(--line);padding:12px;background:#0a1222;color:white}button{cursor:pointer;font-weight:800;transition:transform .12s,filter .12s}button:active{transform:scale(.98)}button.primary{background:linear-gradient(100deg,#18b9d1,#3779ef);border:0;color:#06111d}button.pink{background:linear-gradient(100deg,#ed4c9f,#9c5cff);border:0;color:white}button.gold{background:linear-gradient(100deg,#ffd36e,#ff9d42);border:0;color:#241600}button:disabled{opacity:.4;cursor:not-allowed}input{width:100%;min-width:0}
-.status{color:var(--muted);font-size:.9rem;min-height:1.4em;margin-top:9px;line-height:1.45}.score{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.82rem;align-items:center}.score b{color:white}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px auto;max-width:360px}.cell{aspect-ratio:1;border-radius:17px;background:#0a1325;border:1px solid #2a3b5d;font-size:clamp(2.8rem,15vw,4.7rem);font-weight:950;display:grid;place-items:center;transition:.15s}.cell.x{color:var(--cyan);text-shadow:0 0 22px #43e7ff66}.cell.o{color:var(--pink);text-shadow:0 0 22px #ff5db166}.cell.win{border-color:var(--gold);background:#302b1c}.turn{text-align:center;font-weight:900;font-size:1.1rem;min-height:1.5em;margin:10px 0}.small{font-size:.78rem;color:var(--muted);line-height:1.5}.hide{display:none!important}.tag{display:inline-block;border:1px solid #314567;border-radius:99px;padding:4px 9px;color:var(--gold);font-size:.72rem;margin-bottom:8px}.footer{text-align:center;color:#71819e;font-size:.75rem;margin:16px}.announcement{border:1px solid #725c31;background:linear-gradient(110deg,#302718,#20172a);border-radius:15px;padding:13px;text-align:center;margin:12px 0;min-height:56px;font-weight:900;color:var(--gold);letter-spacing:.02em}.namegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.namegrid label{font-size:.76rem;color:var(--muted)}.namegrid input{margin-top:5px}.pill{font-size:.72rem;color:var(--green);border:1px solid #285b49;border-radius:99px;padding:5px 9px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.status{color:var(--muted);font-size:.9rem;min-height:1.4em;margin-top:9px;line-height:1.45}.score{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.82rem;align-items:center}.score b{color:white}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px auto;max-width:360px}.cell{aspect-ratio:1;border-radius:17px;background:#0a1325;border:1px solid #2a3b5d;font-size:clamp(2.8rem,15vw,4.7rem);font-weight:950;display:grid;place-items:center;transition:.15s}.cell.x{color:var(--cyan);text-shadow:0 0 22px #43e7ff66}.cell.o{color:var(--pink);text-shadow:0 0 22px #ff5db166}.cell.win{border-color:var(--gold);background:#302b1c;animation:winPulse .75s ease-in-out infinite alternate}
+@keyframes winPulse{from{box-shadow:0 0 0 #ffd36e00;transform:scale(1)}to{box-shadow:0 0 22px #ffd36e66;transform:scale(1.035)}}
+.cell:not(:empty){animation:markPop .18s ease-out}
+@keyframes markPop{from{transform:scale(.82);opacity:.55}to{transform:scale(1);opacity:1}}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.turn{text-align:center;font-weight:900;font-size:1.1rem;min-height:1.5em;margin:10px 0}.small{font-size:.78rem;color:var(--muted);line-height:1.5}.hide{display:none!important}.tag{display:inline-block;border:1px solid #314567;border-radius:99px;padding:4px 9px;color:var(--gold);font-size:.72rem;margin-bottom:8px}.footer{text-align:center;color:#71819e;font-size:.75rem;margin:16px}.announcement{border:1px solid #725c31;background:linear-gradient(110deg,#302718,#20172a);border-radius:15px;padding:13px;text-align:center;margin:12px 0;min-height:56px;font-weight:900;color:var(--gold);letter-spacing:.02em}.namegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.namegrid label{font-size:.76rem;color:var(--muted)}.namegrid input{margin-top:5px}.pill{font-size:.72rem;color:var(--green);border:1px solid #285b49;border-radius:99px;padding:5px 9px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 @media(max-width:420px){body{padding:10px}.panel{padding:14px}.namegrid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -72,16 +77,73 @@ function receiveState(s){if(!s||!Array.isArray(s.board)||s.board.length!==9)retu
 function freshRound(){board=Array(9).fill('');turn='X';over=false;winningLine=[];render();announce('⚡ NEW ROUND! LORD PLAYS FIRST.',true);broadcast()}
 function cleanNetwork(){try{if(conn)conn.close()}catch(e){}try{if(peer)peer.destroy()}catch(e){}conn=null;peer=null;room=''}
 function startLocal(){cleanNetwork();mode='local';names={X:me(),O:($('opponentName').value.trim()||'Player 2').slice(0,18)};myMark='X';scores={X:0,O:0};$('roomPanel').classList.add('hide');$('joinPanel').classList.add('hide');$('modeLabel').textContent='OFFLINE MATCH';$('lobby').classList.remove('hide');freshRound();status('Offline battle ready. Pass the device after each turn.');}
-function createRoom(){if(!window.Peer){status('Online connection library did not load. Check internet, then refresh.');return}cleanNetwork();mode='online';myMark='X';names={X:me(),O:'Visitor'};scores={X:0,O:0};$('roomPanel').classList.remove('hide');$('joinPanel').classList.add('hide');$('modeLabel').textContent='ONLINE · LORD';freshRound();status('Generating a unique room code…');let attempts=0;function attempt(){room=Math.random().toString(36).slice(2,8).toUpperCase();peer=new Peer('dealerxo-'+room.toLowerCase());peer.on('open',()=>{$('roomCode').value=room;status(`Room ${room} is ready. You are the Lord. Waiting for your Visitor…`);announce(`${names.X}, YOUR CHAOS ARENA IS OPEN.`,true)});peer.on('connection',c=>{if(conn){c.close();return}conn=c;wireHost();});peer.on('error',e=>{if(e.type==='unavailable-id'&&attempts++<5){try{peer.destroy()}catch(_){}peer=null;attempt()}else status(`Room error: ${e.type}. Create a fresh room and try again.`)});peer.on('disconnected',()=>status('Signalling connection lost. Check internet and refresh if needed.'))}attempt()}
-function joinRoom(){let code=$('roomInput').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code)){status('Enter the six-character room code from the Lord.');return}if(!window.Peer){status('Online connection library did not load. Check internet, then refresh.');return}cleanNetwork();mode='online';myMark='O';names={X:'Lord',O:me()};scores={X:0,O:0};$('modeLabel').textContent='ONLINE · VISITOR';$('roomPanel').classList.add('hide');freshRound();status('Connecting to the Lord…');peer=new Peer();peer.on('open',()=>{conn=peer.connect('dealerxo-'+code.toLowerCase(),{reliable:true});wireGuest();conn.on('open',()=>{room=code;conn.send({type:'join',name:me()});status('Connected. Waiting for the Lord to begin…')})});peer.on('error',e=>status(`Could not connect (${e.type}). Check the code and internet.`))}
-function wireHost(){conn.on('data',m=>{if(!m)return;if(m.type==='join'){names.O=(String(m.name||'Visitor').slice(0,18));conn.send({type:'init',state:state()});status(`${names.O} has entered the arena. The Lord plays X.`);announce(`⚔ ${names.O.toUpperCase()} HAS ENTERED THE LORD'S ARENA!`,true)}else if(m.type==='move'&&Number.isInteger(m.index)&&turn==='O'&&!over&&!board[m.index]){applyMove(m.index);broadcast()} });conn.on('close',()=>status('Visitor disconnected. Keep the room open; they may reconnect.'));conn.on('open',()=>{conn.send({type:'init',state:state()})})}
-function wireGuest(){conn.on('data',m=>{if(!m)return;if(m.type==='init'||m.type==='state'){receiveState(m.state);if(m.type==='init'){status(`You are Visitor ${names.O}. The Lord plays first.`);announce('🛡 VISITOR HAS ENTERED THE CHAOS ARENA.',true)}}});conn.on('close',()=>status('Connection to Lord lost. Ask for a new room code.'));conn.on('error',()=>status('Connection interrupted.'))}
+function createRoom(){if(!window.Peer){status('Online connection library did not load. Check internet, then refresh.');return}cleanNetwork();mode='online';myMark='X';names={X:me(),O:'Visitor'};scores={X:0,O:0};$('roomPanel').classList.remove('hide');$('joinPanel').classList.add('hide');$('modeLabel').textContent='ONLINE · LORD';freshRound();status('Generating a unique room code…');let attempts=0;function attempt(){room=Math.random().toString(36).slice(2,8).toUpperCase();peer=new Peer('dealerxo-'+room.toLowerCase());peer.on('open',()=>{$('roomCode').value=room;status(`Room ${room} is ready. You are the Lord. Waiting for your Visitor…`);announce(`${names.X}, YOUR CHAOS ARENA IS OPEN.`,true)});peer.on('connection',c=>{if(conn&&conn.open){c.close();return}conn=c;wireHost();});peer.on('error',e=>{if(e.type==='unavailable-id'&&attempts++<5){try{peer.destroy()}catch(_){}peer=null;attempt()}else status(`Room error: ${e.type}. Create a fresh room and try again.`)});peer.on('disconnected',()=>status('Signalling connection lost. Check internet and refresh if needed.'))}attempt()}
+function joinRoom(){
+ let code=$('roomInput').value.trim().toUpperCase();
+ if(!/^[A-Z0-9]{6}$/.test(code)){status('Enter the six-character room code from the Lord.');return}
+ if(!window.Peer){status('Online connection library did not load. Check your internet, then refresh.');return}
+ cleanNetwork();mode='online';myMark='O';names={X:'Lord',O:me()};scores={X:0,O:0};
+ $('modeLabel').textContent='ONLINE · VISITOR';$('roomPanel').classList.add('hide');
+ freshRound();status('Contacting the room server…');
+ let settled=false;
+ const failTimer=setTimeout(()=>{
+  if(!settled&&(!conn||!conn.open))status('Still waiting for the Lord. Check the code, mobile-data connection and browser network permission. Keep the Lord’s room open, then tap JOIN again.');
+ },18000);
+ peer=new Peer();
+ peer.on('open',()=>{
+  status('Room server reached. Calling the Lord…');
+  conn=peer.connect('dealerxo-'+code.toLowerCase(),{reliable:true});
+  wireGuest();
+  conn.on('open',()=>{
+   settled=true;clearTimeout(failTimer);room=code;
+   conn.send({type:'join',name:me()});
+   status('Connection established. Waiting for the Lord’s game state…');
+  });
+  conn.on('error',()=>{
+   settled=true;clearTimeout(failTimer);
+   status('The room connection failed. Confirm the code and that the Lord still has the room open, then try JOIN again.');
+  });
+ });
+ peer.on('error',e=>{
+  settled=true;clearTimeout(failTimer);
+  status(`Room server error (${e.type||'unknown'}). Check your connection and room code, then try again.`);
+ });
+ peer.on('disconnected',()=>{
+  if(!settled)status('Lost contact with the room server. Check your internet and try JOIN again.');
+ });
+}
+function wireHost(){
+ conn.on('data',m=>{
+  if(!m||typeof m!=='object')return;
+  if(m.type==='reaction'&&['🔥','😂','😈','👏'].includes(m.value)){announce(`${names.O}: ${m.value}`,false);return;}
+  if(m.type==='join'){
+   names.O=String(m.name||'Visitor').slice(0,18)||'Visitor';
+   conn.send({type:'init',state:state()});
+   status(`${names.O} has entered the arena. The Lord plays X.`);
+   announce(`⚔ ${names.O.toUpperCase()} HAS ENTERED THE LORD'S ARENA!`,true);
+  }else if(m.type==='move'&&Number.isInteger(m.index)&&m.index>=0&&m.index<9&&turn==='O'&&!over&&!board[m.index]){
+   applyMove(m.index);broadcast();
+  }
+ });
+ conn.on('close',()=>{
+  if(conn&&conn.open===false)conn=null;
+  status('Visitor disconnected. Your room is still open. They can rejoin using the same code.');
+ });
+ conn.on('error',()=>status('Visitor connection interrupted. The Lord can keep the room open while they reconnect.'));
+ conn.on('open',()=>{if(conn&&conn.open)conn.send({type:'init',state:state()})});
+}
+function wireGuest(){conn.on('data',m=>{if(!m)return;if(m.type==='reaction'&&['🔥','😂','😈','👏'].includes(m.value)){announce(`${names.X}: ${m.value}`,false);return}if(m.type==='init'||m.type==='state'){receiveState(m.state);if(m.type==='init'){status(`You are Visitor ${names.O}. The Lord plays first.`);announce('🛡 VISITOR HAS ENTERED THE CHAOS ARENA.',true)}}});conn.on('close',()=>{conn=null;status('Connection to Lord lost. The Lord can keep the room open; enter the same code and tap JOIN again.')});conn.on('error',()=>status('Connection interrupted. Check your internet and try joining again.'))}
 $('localBtn').onclick=startLocal;$('hostBtn').onclick=createRoom;$('showJoinBtn').onclick=()=>{$('joinPanel').classList.toggle('hide');$('roomPanel').classList.add('hide')};$('joinBtn').onclick=joinRoom;
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('roomCode').value);status('Room code copied. Send it to your Visitor!')}catch(e){$('roomCode').select();status('Select the code and copy it manually.')}};
 $('resetBtn').onclick=()=>{if(mode==='none')return;if(mode==='online'&&myMark!=='X'){status('Only the Lord can start a rematch. Ask the Lord to press Rematch.');return}freshRound()};
 $('newBtn').onclick=()=>{cleanNetwork();mode='none';$('modeLabel').textContent='NO MATCH';$('roomPanel').classList.add('hide');$('joinPanel').classList.add('hide');board=Array(9).fill('');turn='X';over=false;winningLine=[];render();announce('WHO WILL RULE THE BOARD?',false);status('Choose a mode to begin.')};
 $('voiceBtn').onclick=()=>{voiceOn=!voiceOn;$('voiceBtn').textContent=voiceOn?'🔊 ANNOUNCER: ON':'🔇 ANNOUNCER: OFF';if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel();else sayIt('The chaos announcer is online.')};
 $('testVoiceBtn').onclick=()=>sayIt('Ladies and gentlemen! Enter the arena! This is DEALER XO! Let the chaos begin!');
+document.querySelectorAll('.reaction').forEach(b=>b.onclick=()=>{
+ const value=b.dataset.reaction;
+ announce(`${names[myMark]}: ${value}`,false);
+ if(mode==='online'&&conn&&conn.open)conn.send({type:'reaction',value});
+});
 render();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
